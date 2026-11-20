@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Apply a saved theme choice before first paint (site.js sets it) -->
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <title>If anyone has the sword, everyone needs the shield | Jeremiah Dillon</title>
   <meta name="description" content="AI made breaking software as cheap as building it, while defense stays slow and expensive. When anyone can hold the sword, everyone needs the shield.">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="canonical" href="https://jeremiahdillon.com/writing/if-anyone-has-the-sword-everyone-needs-the-shield/">
+  <link rel="alternate" type="text/markdown" href="index.md">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="article">
@@ -206,18 +209,34 @@
     </article>
   </main>
 
-  <!-- SITE FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <span class="footer-copy">Coded with Claude Opus 5.5 · <a href="https://github.com/jeremiahdillon/jeremiahdillon-site" target="_blank" rel="noopener">Source on GitHub</a> · Served via Vercel</span>
-      <ul class="footer-links">
-        <li><a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/jeremiahdillon" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://x.com/jeremiahdillon" target="_blank" rel="noopener">X</a></li>
-        <li><a href="https://medium.com/@jeremiahdillon" target="_blank" rel="noopener">Medium</a></li>
-        <li><a href="https://www.fastcompany.com/user/jeremiah-dillon" target="_blank" rel="noopener">Fast Company</a></li>
+  <!-- FOOTER — pinned to the bottom of the left rail on wide screens,
+       end of the page on narrow ones (site.css). Controls: site.js. -->
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Elsewhere">
+      <ul>
+        <li><a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener"><span class="idx" aria-hidden="true">[ ]</span>LinkedIn</a></li>
+        <li><a href="https://github.com/jeremiahdillon" target="_blank" rel="noopener"><span class="idx" aria-hidden="true">[ ]</span>GitHub</a></li>
+        <li><a href="https://x.com/jeremiahdillon" target="_blank" rel="noopener"><span class="idx" aria-hidden="true">[ ]</span>X</a></li>
+        <li><a href="https://medium.com/@jeremiahdillon" target="_blank" rel="noopener"><span class="idx" aria-hidden="true">[ ]</span>Medium</a></li>
+        <li><a href="https://www.fastcompany.com/user/jeremiah-dillon" target="_blank" rel="noopener"><span class="idx" aria-hidden="true">[ ]</span>Fast Company</a></li>
       </ul>
+    </nav>
+    <div class="footer-controls" role="group" aria-label="Theme and view">
+      <button type="button" class="ctl theme-toggle" aria-label="System theme. Switch to Light" hidden>
+        <svg data-icon="system" class="on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="8.5"/><path d="M5.5 14h5M8 11.25V14"/></svg>
+        <svg data-icon="light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="8" cy="8" r="2.75"/><path d="M8 1.5v1.75M8 12.75v1.75M1.5 8h1.75M12.75 8h1.75M3.4 3.4l1.25 1.25M11.35 11.35l1.25 1.25M3.4 12.6l1.25-1.25M11.35 4.65l1.25-1.25"/></svg>
+        <svg data-icon="dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M13.25 9.75A5.75 5.75 0 0 1 6.25 2.75a5.75 5.75 0 1 0 7 7Z" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="ctl md-toggle" href="index.md" aria-label="View this page as Markdown">
+        <svg data-icon="bot" class="on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M8 4.75V2.25"/><circle cx="8" cy="1.75" r="0.6" fill="currentColor" stroke="none"/><rect x="2.75" y="4.75" width="10.5" height="8.5"/><rect x="5.25" y="7.5" width="1.5" height="2.5" fill="currentColor" stroke="none"/><rect x="9.25" y="7.5" width="1.5" height="2.5" fill="currentColor" stroke="none"/></svg>
+        <svg data-icon="human" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><circle cx="5.9" cy="6.6" r="0.75" fill="currentColor" stroke="none"/><circle cx="10.1" cy="6.6" r="0.75" fill="currentColor" stroke="none"/><path d="M5.25 9.75c.75 1.1 1.7 1.6 2.75 1.6s2-.5 2.75-1.6"/></svg>
+      </a>
     </div>
+    <p class="colophon">
+      <span>Coded with Claude Opus 5.5</span>
+      <a href="https://github.com/jeremiahdillon/jeremiahdillon-site" target="_blank" rel="noopener">Source on GitHub</a>
+      <span>Served via Vercel</span>
+    </p>
   </footer>
 
   <!-- Shared lightbox for article images (click to enlarge). -->

@@ -1,0 +1,21 @@
+# Jeremiah Dillon
+
+> Jeremiah Dillon is a marketing and go-to-market executive who has spent two decades taking breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft and Salesforce, and Confluent.
+
+Every page on this site has a Markdown version: add `index.md` to its URL (for example https://jeremiahdillon.com/writing/index.md). Cite the HTML pages, not the Markdown files.
+
+## Pages
+
+- [Home](https://jeremiahdillon.com/index.md): who Jeremiah is, his career, latest writing, and an FAQ
+- [Writing](https://jeremiahdillon.com/writing/index.md): Essays by Jeremiah Dillon on the intersection of technology, markets, and society: AI economics, agents, open-weight models, and security.
+
+## Essays
+
+- [The latent liability of unreviewed work](https://jeremiahdillon.com/writing/latent-liability-of-unreviewed-work/index.md): Frontier AI output still ships with errors. Code has tests and review to catch them; knowledge work mostly has none. A cross-model review loop closes the gap.
+- [If anyone has the sword, everyone needs the shield](https://jeremiahdillon.com/writing/if-anyone-has-the-sword-everyone-needs-the-shield/index.md): AI made breaking software as cheap as building it, while defense stays slow and expensive. When anyone can hold the sword, everyone needs the shield.
+- [How to outrun the Red Queen](https://jeremiahdillon.com/writing/how-to-outrun-the-red-queen/index.md): If the frontier can be distilled at a third of the cost, capability was never the moat — the lag was. Where AI value accrues in the stack, and why the labs must move up it.
+- [No shade, but that agent should have been a Python script](https://jeremiahdillon.com/writing/that-agent-should-have-been-a-python-script/index.md): Agentic problems come in three shapes: a script, a script with one model call, or a real agent. Most "agents" should have been a script — and knowing which is which is the skill to build.
+- [Meet 🤖 MATILDA, my school briefing agent](https://jeremiahdillon.com/writing/meet-matilda-my-school-briefing-agent/index.md): A locally-run agent that reads 1,000+ page school board packets and weaves a dozen-plus noisy school sources into one daily digest — built over three designs to tune signal from noise.
+- [The soul suggests. The weights decide.](https://jeremiahdillon.com/writing/soul-suggests-weights-decide/index.md): Every model has a worldview. An open-weight AI can run entirely on your own hardware and still carry biases you never chose — why the model you pick matters.
+- [Meet 🤖 ATLAS, my travel agent… agent](https://jeremiahdillon.com/writing/meet-atlas-my-travel-agent/index.md): A sandboxed travel-disruption monitor built in about an hour with Claude and run on an open-weight model — my first AI agent that paid back its build time immediately, with some asterisks.
+- [The end of the AI free lunch](https://jeremiahdillon.com/writing/end-of-the-ai-free-lunch/index.md): Subsidize the product until it's a habit, then charge what it costs. The oldest pattern in tech, now arriving for AI. The repricing is inevitable; the rollout is yours to control.

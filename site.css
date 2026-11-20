@@ -8,34 +8,37 @@
    hairline rules, no shadows or gradients, near-square corners.
    Inter for reading; JetBrains Mono for headings, navigation,
    labels and metadata. Light and dark themes follow the
-   visitor's OS setting (prefers-color-scheme).
+   visitor's OS setting unless they choose one (theme button).
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ---------- TOKENS ---------- */
+/* ---------- TOKENS ----------
+   Each colour is light-dark(<light>, <dark>). The theme follows the
+   OS unless the visitor picks one with the theme button, which sets
+   data-theme="light" | "dark" on <html> (site.js; applied before
+   first paint by the inline script in each page's <head>). */
 :root {
   color-scheme: light dark;
 
-  /* Light theme (default) */
-  --bg:            #fbfbfb;
-  --bg-weak:       #f4f4f4;   /* code blocks, callouts      */
-  --bg-weaker:     #ececec;   /* secondary buttons, hovers  */
-  --border:        #e0e0e0;   /* hairline rules             */
-  --border-strong: #c8c8c8;
-  --text:          #161616;   /* headings, emphasis         */
-  --text-2:        #4a4a4a;   /* body copy                  */
-  --text-3:        #6b6b6b;   /* metadata, muted copy       */
-  --text-4:        #8f8f8f;   /* decorative only: brackets, separators */
-  --invert-bg:     #161616;   /* primary button             */
-  --invert-hover:  #3a3a3a;
-  --invert-text:   #fafafa;
-  --focus:         #3b5cf6;
+  --bg:            light-dark(#fbfbfb, #0c0c0c);
+  --bg-weak:       light-dark(#f4f4f4, #141414);   /* code blocks          */
+  --bg-weaker:     light-dark(#ececec, #222222);   /* secondary buttons    */
+  --border:        light-dark(#e0e0e0, #2a2a2a);   /* hairline rules       */
+  --border-strong: light-dark(#c8c8c8, #464646);
+  --text:          light-dark(#161616, #fafafa);   /* headings, emphasis   */
+  --text-2:        light-dark(#4a4a4a, #b4b4b4);   /* body copy            */
+  --text-3:        light-dark(#6b6b6b, #8f8f8f);   /* metadata, muted copy */
+  --text-4:        light-dark(#8f8f8f, #626262);   /* decorative only: brackets, separators */
+  --invert-bg:     light-dark(#161616, #fafafa);   /* primary button       */
+  --invert-hover:  light-dark(#3a3a3a, #d6d6d6);
+  --invert-text:   light-dark(#fafafa, #0c0c0c);
+  --focus:         light-dark(#3b5cf6, #6b8fff);
 
   /* Syntax tokens (code blocks) */
-  --tok-key:       #2f4fd8;
-  --tok-str:       #a24a12;
-  --tok-cmt:       #686868;
+  --tok-key:       light-dark(#2f4fd8, #8fa8ff);
+  --tok-str:       light-dark(#a24a12, #f2a66b);
+  --tok-cmt:       light-dark(#686868, #8a8a8a);
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -47,28 +50,8 @@
   --gutter:      2.5rem;
   --radius:      3px;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:            #0c0c0c;
-    --bg-weak:       #141414;
-    --bg-weaker:     #222222;
-    --border:        #2a2a2a;
-    --border-strong: #464646;
-    --text:          #fafafa;
-    --text-2:        #b4b4b4;
-    --text-3:        #8f8f8f;
-    --text-4:        #626262;
-    --invert-bg:     #fafafa;
-    --invert-hover:  #d6d6d6;
-    --invert-text:   #0c0c0c;
-    --focus:         #6b8fff;
-
-    --tok-key:       #8fa8ff;
-    --tok-str:       #f2a66b;
-    --tok-cmt:       #8a8a8a;
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
 
 /* ---------- BASE ---------- */
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -190,26 +173,26 @@ strong { color: var(--text); font-weight: 600; }
 /* ≥1024px: the page is a grid capped at --page-max and centered,
    so on very wide monitors the sidebar, content and (on essays)
    the Contents rail stay together instead of drifting apart.
-   Columns: sidebar | content [| contents, added by article.js]. */
+   Columns: rail | content [| contents, added by article.js].
+   The rail holds the site nav (stuck to the top of the viewport)
+   and the site footer (stuck to the bottom). */
 @media (min-width: 1024px) {
   body {
     display: grid;
     grid-template-columns: var(--sidebar) minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 1fr;
     max-width: var(--page-max);
     min-height: 100vh;
     margin: 0 auto;
   }
-  body > main   { grid-column: 2; grid-row: 1; }
-  body > footer { grid-column: 2; grid-row: 2; }
+  body > main { grid-column: 2; grid-row: 1; }
   .wrap { margin-left: 0; }
   .site-header {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     align-self: start;
     position: sticky;
     top: 0;
-    height: 100vh;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
@@ -378,30 +361,117 @@ strong { color: var(--text); font-weight: 600; }
 .tok-hd  { color: var(--tok-cmt); font-weight: 700; }
 .tok-pun { color: var(--text-3); }
 
-/* ---------- FOOTER ---------- */
-footer { margin-top: 2rem; }
-.footer-inner {
-  max-width: var(--content-max);
+/* ---------- FOOTER ----------
+   Social links, the theme and Markdown buttons, and the colophon.
+   ≥1024px: pinned to the bottom of the left rail (sticky), unless
+   the window is too short for nav and footer to both fit, in which
+   case it simply sits at the bottom of the rail.
+   <1024px: a normal block at the end of the page. */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
   margin: 0 var(--gutter);
   padding: 2rem 0 2.5rem;
   border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.footer-nav ul { display: flex; flex-wrap: wrap; gap: 0.45rem 1.25rem; list-style: none; }
+.footer-nav a {
+  display: inline-flex;
+  gap: 0.6rem;
+  color: var(--text-3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.footer-nav .idx { color: var(--text-4); white-space: pre; }
+.footer-nav a:hover { color: var(--text); }
+
+.footer-controls { display: flex; }
+.ctl {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--text-3);
+  background: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.ctl + .ctl { margin-left: -1px; }
+.ctl:hover { color: var(--text); border-color: var(--border-strong); position: relative; }
+.ctl svg { width: 14px; height: 14px; }
+.ctl [data-icon] { display: none; }
+.ctl [data-icon].on { display: block; }
+.ctl[hidden] { display: none; }
+
+.colophon { display: flex; flex-direction: column; gap: 0.2rem; color: var(--text-3); font-size: 0.75rem; }
+.colophon a { color: inherit; text-underline-offset: 3px; }
+.colophon a:hover { color: var(--text); }
+
+@media (min-width: 1024px) {
+  .site-footer {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    position: sticky;
+    bottom: 0;
+    margin: 0;
+    padding: 1.5rem;
+    border-top: 0;
+  }
+  .footer-nav ul { flex-direction: column; }
+}
+@media (min-width: 1024px) and (max-height: 720px) {
+  .site-footer { position: static; }
+}
+
+/* ---------- MARKDOWN ("bot") VIEW (site.js) ----------
+   Replaces the page content with its generated index.md. */
+.md-on main > :not(.md-view),
+.md-on .toc { display: none !important; }
+.md-view {
+  max-width: var(--measure);
+  margin: 0 var(--gutter);
+  padding: 2.5rem 0 4rem;
+  font-family: var(--font-mono);
+}
+.article-wrap > .md-view,
+.writing-wrap > .md-view { margin: 0; padding-top: 0; }
+@media (min-width: 1024px) {
+  .md-view { margin-left: 0; padding-top: 4.5rem; }
+}
+.md-bar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-3);
 }
-@media (min-width: 1024px) { .footer-inner { margin-left: 0; } }
-.footer-copy { color: var(--text-3); }
-.footer-copy a { color: inherit; text-underline-offset: 3px; }
-.footer-copy a:hover { color: var(--text); }
-.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; }
-.footer-links a { color: var(--text-3); text-decoration: none; transition: color 0.15s; }
-.footer-links a:hover { color: var(--text); }
-@media (max-width: 768px) {
-  .footer-inner { flex-direction: column; align-items: flex-start; }
+.md-path { color: var(--text); }
+.md-copy {
+  font: inherit;
+  color: var(--text-3);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.15s;
 }
+.md-copy:hover { color: var(--text); }
+.md-src {
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.md-src .md-mk { color: var(--text-4); }
+.md-src strong { color: var(--text); font-weight: 700; }
+.md-src a { color: var(--text); text-underline-offset: 3px; }
