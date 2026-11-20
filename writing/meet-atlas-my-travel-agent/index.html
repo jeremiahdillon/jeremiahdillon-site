@@ -80,27 +80,34 @@
   }
   </script>
 
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="../article.css">
 </head>
 
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-inner">
-      <a href="../../" class="nav-logo">Jeremiah Dillon</a>
-      <ul class="nav-links">
-        <li><a href="../../#about">About</a></li>
-        <li><a href="../">Writing</a></li>
-        <li><a href="../../#why">Why?</a></li>
-        <li><a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener" class="nav-cta">LinkedIn ↗</a></li>
-      </ul>
-    </div>
-  </nav>
+  <a class="skip-link" href="#content">Skip to content</a>
 
-  <main class="article-wrap">
+  <!-- NAV — left rail on wide screens, top bar on narrow ones (site.css) -->
+  <header class="site-header">
+    <a href="../../" class="brand" aria-label="Jeremiah Dillon, home"><span class="brand-mark" aria-hidden="true">JD</span><span class="brand-name">Jeremiah Dillon</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../../#about"><span class="idx" aria-hidden="true">[1]</span>About</a></li>
+        <li><a href="../" aria-current="true"><span class="idx" aria-hidden="true">[2]</span>Writing</a></li>
+        <li><a href="../../#why"><span class="idx" aria-hidden="true">[3]</span>Why?</a></li>
+        <li><a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener"><span class="idx" aria-hidden="true">[↗]</span>LinkedIn</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="article-wrap" id="content">
 
     <!-- BREADCRUMB -->
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -179,10 +186,8 @@
 
         <div class="code-window">
           <div class="code-titlebar">
-            <span class="code-dot dot-red"></span>
-            <span class="code-dot dot-yellow"></span>
-            <span class="code-dot dot-green"></span>
             <span class="code-filename">atlas.spec</span>
+            <button class="code-copy" type="button" hidden>Copy</button>
           </div>
           <div class="code-body">
 <pre><code><span class="tok-hd"># UNDER THE HOOD</span>
@@ -222,7 +227,7 @@
         <img src="../../jeremiah-dillon-photo.jpg" alt="Jeremiah Dillon">
         <div>
           <div class="author-bio-name"><a href="../../">Jeremiah Dillon</a></div>
-          <p class="author-bio-text">Jeremiah Dillon is a product and technical marketing executive. For two decades he has taken breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft and Salesforce, and Confluent. He writes about the intersection of technology, markets, and society as well as his own experience building and experimenting with the latest tech.</p>
+          <p class="author-bio-text">Jeremiah Dillon is a marketing executive focused on software, infrastructure, and AI. For two decades he has taken breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft and Salesforce, and Confluent. He writes about the intersection of technology, markets, and society as well as his own experience building and experimenting with the latest tech.</p>
           <div class="author-bio-links">
             <a href="../../">jeremiahdillon.com</a>
             <a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener">LinkedIn</a>
@@ -243,9 +248,7 @@
   <!-- SITE FOOTER -->
   <footer>
     <div class="footer-inner">
-      <div style="display: flex; flex-direction: column; gap: 0.3rem;">
-        <span class="footer-copy">Coded with Claude Opus 5.5 · <a href="https://github.com/jeremiahdillon/jeremiahdillon-site" target="_blank" rel="noopener">Source on GitHub</a> · Served via Vercel</span>
-      </div>
+      <span class="footer-copy">Coded with Claude Opus 5.5 · <a href="https://github.com/jeremiahdillon/jeremiahdillon-site" target="_blank" rel="noopener">Source on GitHub</a> · Served via Vercel</span>
       <ul class="footer-links">
         <li><a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/jeremiahdillon" target="_blank" rel="noopener">GitHub</a></li>
@@ -257,6 +260,8 @@
   </footer>
 
   <script src="../article.js" defer></script>
+
+  <script src="../../site.js" defer></script>
 
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>

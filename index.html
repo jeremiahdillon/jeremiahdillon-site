@@ -177,635 +177,194 @@
     ]
   }
   </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:           #ffffff;
-      --bg-alt:       #f6f9fc;
-      --bg-subtle:    #fafbfc;
-      --text:         #0a2540;
-      --text-2:       #425466;
-      --text-3:       #8898aa;
-      --indigo:       #5851ea;
-      --indigo-deep:  #3d35c7;
-      --indigo-soft:  rgba(88, 81, 234, 0.07);
-      --indigo-mid:   rgba(88, 81, 234, 0.14);
-      --border:       #e3e8ef;
-      --border-light: #f0f4f8;
-      --shadow-sm:    0 1px 3px rgba(10,37,64,0.08), 0 1px 2px rgba(10,37,64,0.04);
-      --shadow-md:    0 4px 16px rgba(10,37,64,0.08), 0 2px 6px rgba(10,37,64,0.04);
-      --font:         'Plus Jakarta Sans', system-ui, sans-serif;
-      --max:          1100px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.9);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 2.5rem;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-logo {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-2);
-      text-decoration: none;
-      padding: 0.4rem 0.75rem;
-      border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-    }
-    .nav-links a:hover { color: var(--text); background: var(--bg-alt); }
-
-    .nav-cta {
-      color: var(--indigo) !important;
-      background: var(--indigo-soft) !important;
-      border: 1px solid var(--indigo-mid) !important;
-    }
-    .nav-cta:hover {
-      background: rgba(88,81,234,0.12) !important;
-      color: var(--indigo-deep) !important;
-    }
+    /* Homepage-only styles. Shared tokens, nav, buttons, essay list,
+       code window and footer live in site.css. */
 
     /* HERO */
-    .hero {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 6rem 2.5rem 5rem;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--indigo);
-      background: var(--indigo-soft);
-      border: 1px solid var(--indigo-mid);
-      padding: 0.3rem 0.85rem;
-      border-radius: 100px;
-      margin-bottom: 2rem;
-    }
-
-    .hero-badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--indigo);
-      flex-shrink: 0;
-    }
-
+    .hero { padding: 4.5rem 0 4rem; }
+    .hero-label { margin-bottom: 1.5rem; }
     h1 {
-      font-size: clamp(2.75rem, 6vw, 4.25rem);
-      font-weight: 800;
-      line-height: 1.08;
+      font-family: var(--font-mono);
+      font-size: clamp(1.85rem, 6.5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
       letter-spacing: -0.03em;
       color: var(--text);
-      max-width: 700px;
       margin-bottom: 1.5rem;
     }
-
-    .highlight {
-      background: linear-gradient(135deg, #5851ea 0%, #3d35c7 50%, #2a75f3 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
     .hero-sub {
-      font-size: 1.125rem;
-      font-weight: 400;
+      font-size: 1.1875rem;
+      line-height: 1.6;
       color: var(--text-2);
-      max-width: 560px;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
+      max-width: 38rem;
+      margin-bottom: 2rem;
     }
-
-    .hero-actions {
-      display: flex;
-      gap: 0.875rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.65rem 1.375rem;
-      border-radius: 8px;
-      text-decoration: none;
-      border: none;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #5851ea, #3d35c7);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(88,81,234,0.3), 0 1px 2px rgba(88,81,234,0.2);
-    }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #6660f0, #4a42d4);
-      box-shadow: 0 4px 16px rgba(88,81,234,0.36), 0 2px 4px rgba(88,81,234,0.2);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn-secondary:hover {
-      border-color: #c4cdd8;
-      box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
-    }
-
-    .hero-logos {
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .hero-work {
       margin-top: 4rem;
-      padding-top: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.5rem;
+    }
+    .hero-work .label { color: var(--text-3); font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+
+    /* SECTIONS: mono label on the left, content on the right */
+    .section-inner {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 3rem;
+      padding: 4.5rem 0;
       border-top: 1px solid var(--border);
     }
-
-    .hero-logos-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-3);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-
-    .logo-strip {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .logo-chip {
-      font-size: 0.825rem;
-      font-weight: 700;
-      color: #b0bec9;
-      letter-spacing: -0.01em;
-    }
-
-    /* SECTIONS */
-    section { border-top: 1px solid var(--border); }
-
-    .section-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 5rem 2.5rem;
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 4rem;
-    }
-
-    .section-inner > div { min-width: 0; }
-
     .section-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--indigo);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding-top: 0.3rem;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text);
     }
-
-    /* ABOUT */
-    .about-body p {
+    .section-body { max-width: 44rem; }
+    .section-body > p {
       font-size: 1.0625rem;
-      color: var(--text-2);
       line-height: 1.75;
       margin-bottom: 1rem;
     }
-    .about-body p:last-child { margin-bottom: 0; }
-    .about-body strong { color: var(--text); font-weight: 600; }
+    .section-body > p:last-child { margin-bottom: 0; }
 
-    .career-grid {
-      margin-top: 2.5rem;
-      border-top: 1px solid var(--border);
-    }
-
+    /* CAREER */
+    .career-grid { max-width: 44rem; margin-top: 2.5rem; border-top: 1px solid var(--border); }
     .career-row {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 1.5rem;
-      align-items: start;
-      padding: 1.125rem 0;
-      border-bottom: 1px solid var(--border-light);
+      align-items: baseline;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
     }
-
-    .career-role {
-      font-size: 0.925rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.2rem;
-    }
-
-    .career-org {
-      font-size: 0.825rem;
-      color: var(--text-3);
-    }
-
+    .career-role { font-size: 0.95rem; font-weight: 500; color: var(--text); margin-bottom: 0.15rem; }
+    .career-org { font-size: 0.875rem; color: var(--text-3); }
     .career-years {
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       color: var(--text-3);
-      font-weight: 500;
       white-space: nowrap;
-      padding-top: 0.15rem;
       font-variant-numeric: tabular-nums;
     }
 
     /* WRITING */
-    .newsletter-desc {
-      font-size: 1.0625rem;
-      color: var(--text-2);
-      line-height: 1.75;
-      margin-bottom: 2.5rem;
-    }
-    .newsletter-desc strong { color: var(--text); font-weight: 600; }
+    .section-body .writing-desc { margin-bottom: 2rem; }
+    .essay-all { margin-top: 1.75rem; }
 
-    .empty-state {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3rem 2rem;
-      text-align: center;
-    }
-
-    .empty-dash {
-      width: 28px; height: 2px;
-      background: var(--border);
-      margin: 0 auto 1rem;
-      border-radius: 2px;
-    }
-
-    .empty-state p {
-      font-size: 0.875rem;
-      color: var(--text-3);
-    }
-
-    /* Essay list — latest three; full catalog at /writing/ */
-    .essay-list { display: grid; gap: 0; }
-
-    .essay-item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem;
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--border-light);
-      color: inherit;
-      align-items: start;
-    }
-    .essay-item:first-child { border-top: 1px solid var(--border-light); }
-
-    .essay-title-link {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-    .essay-title-link:hover .essay-title { color: var(--indigo); }
-
-    .essay-title {
-      font-size: 0.975rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-      transition: color 0.15s;
-      line-height: 1.4;
-    }
-
-    .essay-desc {
-      font-size: 0.825rem;
-      color: var(--text-3);
-      line-height: 1.5;
-    }
-
-    .essay-meta-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.35rem;
-    }
-
-    .essay-date {
-      font-size: 0.78rem;
-      color: var(--text-3);
-      white-space: nowrap;
-      padding-top: 0.2rem;
-    }
-
-    .essay-alts {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      white-space: nowrap;
-    }
-    .essay-alts .sep { color: var(--border); font-size: 0.7rem; }
-
-    .essay-alt {
-      font-size: 0.7rem;
-      color: var(--text-3);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .essay-alt:hover { color: var(--text-2); }
-
-    .essay-all {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 1.75rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--indigo);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .essay-all:hover { color: var(--indigo-deep); }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg-subtle);
-    }
-
-    .footer-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 2rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-copy {
-      font-size: 0.825rem;
-      color: var(--text-3);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .footer-links a {
-      font-size: 0.825rem;
-      font-weight: 500;
-      color: var(--text-3);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    .footer-links a:hover { color: var(--text); }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-badge   { animation: fadeUp 0.4s ease both; }
-    h1            { animation: fadeUp 0.45s 0.06s ease both; }
-    .hero-sub     { animation: fadeUp 0.45s 0.12s ease both; }
-    .hero-actions { animation: fadeUp 0.45s 0.18s ease both; }
-    .hero-logos   { animation: fadeUp 0.45s 0.24s ease both; }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      .nav-inner { padding: 0 1.25rem; gap: 0.5rem; }
-      .nav-links { gap: 0.1rem; }
-      .nav-links a { padding: 0.4rem 0.55rem; font-size: 0.82rem; }
-      .hero { padding: 4rem 1.25rem 3.5rem; }
-      .section-inner {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding: 3.5rem 1.25rem;
-      }
-      .section-label { padding-top: 0; }
-      .footer-inner { padding: 1.75rem 1.25rem; flex-direction: column; align-items: flex-start; }
-    }
-
-    @media (max-width: 480px) {
-      .nav-logo { display: none; }
-      .nav-links a { padding: 0.4rem 0.45rem; font-size: 0.8rem; }
-      .hero-actions { flex-direction: column; align-items: flex-start; }
-      .logo-strip { gap: 1.25rem; }
-      .essay-item { grid-template-columns: 1fr; }
-      .essay-meta-right { display: none; }
-      .essay-date { display: none; }
-      .essay-alts { display: none; }
-    }
-
-    /* WHY SECTION */
-    .why-body p {
-      font-size: 1.0625rem;
-      color: var(--text-2);
-      line-height: 1.75;
-      margin-bottom: 1rem;
-    }
-    .why-body p:last-of-type { margin-bottom: 2rem; }
-
-    .code-window {
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.12);
-    }
-
-    .code-titlebar {
-      background: #323232;
-      padding: 0.65rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .code-dot {
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .dot-red    { background: #ff5f57; }
-    .dot-yellow { background: #ffbd2e; }
-    .dot-green  { background: #28c840; }
-
-    .code-filename {
-      font-size: 0.75rem;
-      color: #9d9d9d;
-      margin-left: 0.375rem;
-      font-family: 'Fira Code', 'Cascadia Code', 'Consolas', 'Monaco', monospace;
-    }
-
-    .code-body {
-      background: #1e1e1e;
-      padding: 1.5rem 1.75rem;
-      overflow-x: auto;
-    }
-
-    .code-body pre {
-      margin: 0;
-      font-family: 'Fira Code', 'Cascadia Code', 'Consolas', 'Monaco', monospace;
-      font-size: 0.8rem;
-      line-height: 1.7;
-      color: #d4d4d4;
-      white-space: pre;
-    }
-
-    /* VS Code JSON token colors */
-    .tok-key { color: #9cdcfe; }   /* property names — light blue  */
-    .tok-str { color: #ce9178; }   /* string values  — warm orange */
-    .tok-pun { color: #d4d4d4; }   /* punctuation    — light gray  */
-    .tok-cmt { color: #6a9955; }   /* comments       — muted green */
+    /* WHY */
+    .why-body .code-window { margin: 2rem 0 1.5rem; }
 
     /* FAQ — intentionally low-prominence; mirrored in FAQPage schema */
-    .faq-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 3rem 2.5rem 3.5rem;
-    }
-    .faq-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text-3);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-    .faq-item { border-bottom: 1px solid var(--border-light); }
-    .faq-item:first-of-type { border-top: 1px solid var(--border-light); }
+    .faq-inner { padding: 3rem 0 3.5rem; border-top: 1px solid var(--border); }
+    .faq-label { margin-bottom: 1.25rem; }
+    .faq-item { border-bottom: 1px solid var(--border); max-width: 44rem; }
+    .faq-item:first-of-type { border-top: 1px solid var(--border); }
     .faq-item summary {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-3);
       cursor: pointer;
       list-style: none;
-      padding: 0.7rem 0;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-3);
       transition: color 0.15s;
-      display: flex;
-      gap: 0.5rem;
     }
-    .faq-item summary:hover { color: var(--text-2); }
+    .faq-item summary:hover,
+    .faq-item[open] summary { color: var(--text); }
     .faq-item summary::-webkit-details-marker { display: none; }
     .faq-item summary::before {
-      content: '+';
-      color: var(--text-3);
-      font-weight: 600;
+      content: '[+]';
+      font-family: var(--font-mono);
+      font-weight: 400;
+      color: var(--text-4);
       flex-shrink: 0;
     }
-    .faq-item[open] summary::before { content: '–'; }
+    .faq-item[open] summary::before { content: '[-]'; }
     .faq-answer {
-      font-size: 0.8rem;
+      font-size: 0.875rem;
+      line-height: 1.7;
       color: var(--text-3);
-      line-height: 1.65;
-      padding: 0 0 0.95rem 1.1rem;
-      max-width: 640px;
+      padding: 0 0 1rem 2.4rem;
+    }
+
+    /* Label above content until there is room for both columns. */
+    @media (max-width: 1199px) {
+      .section-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     }
     @media (max-width: 768px) {
-      .faq-inner { padding: 2.5rem 1.25rem 3rem; }
+      .hero { padding: 3rem 0 3rem; }
+      .hero-work { margin-top: 3rem; }
+      .section-inner { padding: 3.5rem 0; }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-inner">
-      <a href="#top" class="nav-logo">Jeremiah Dillon</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="writing/">Writing</a></li>
-        <li><a href="#why">Why?</a></li>
-        <li><a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener" class="nav-cta">LinkedIn ↗</a></li>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- NAV — left rail on wide screens, top bar on narrow ones (site.css) -->
+  <header class="site-header">
+    <a href="#top" class="brand" aria-label="Jeremiah Dillon, home"><span class="brand-mark" aria-hidden="true">JD</span><span class="brand-name">Jeremiah Dillon</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about"><span class="idx" aria-hidden="true">[1]</span>About</a></li>
+        <li><a href="writing/"><span class="idx" aria-hidden="true">[2]</span>Writing</a></li>
+        <li><a href="#why"><span class="idx" aria-hidden="true">[3]</span>Why?</a></li>
+        <li><a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener"><span class="idx" aria-hidden="true">[↗]</span>LinkedIn</a></li>
       </ul>
-    </div>
-  </nav>
+    </nav>
+  </header>
+
+  <main id="content">
 
   <!-- HERO -->
-  <div class="hero" id="top">
-    <div class="hero-badge">Marketing &amp; Go-to-Market Strategy</div>
-    <h1>Jeremiah<br><span class="highlight">Dillon</span></h1>
+  <div class="wrap hero" id="top">
+    <p class="label hero-label">Marketing &amp; Go-to-Market Strategy</p>
+    <h1>Jeremiah Dillon</h1>
     <p class="hero-sub">
       Bringing breakthrough technology from bottoms-up adoption to global enterprise scale, while preserving and amplifying what made it loved in the first place.
     </p>
     <div class="hero-actions">
-            <a href="#about" class="btn btn-secondary">About me</a>
-            <a href="#writing" class="btn btn-primary">On my mind</a>
+      <a href="#about" class="btn btn-primary">About me</a>
+      <a href="#writing" class="btn btn-secondary">On my mind <span class="chev" aria-hidden="true">›</span></a>
     </div>
 
-    <div class="hero-logos">
-      <p class="hero-logos-label">Work</p>
-      <div class="logo-strip">
-        <span class="logo-chip">Confluent</span>
-        <span class="logo-chip">MuleSoft · Salesforce</span>
-        <span class="logo-chip">Stripe</span>
-        <span class="logo-chip">Google</span>
-        <span class="logo-chip">AWS</span>
-        <span class="logo-chip">Stanford</span>
-      </div>
-    </div>
+    <p class="hero-work">
+      <span class="label">Career</span>
+      <span>Confluent</span>
+      <span>MuleSoft</span>
+      <span>Salesforce</span>
+      <span>Stripe</span>
+      <span>Google</span>
+      <span>AWS</span>
+      <span>Stanford</span>
+    </p>
   </div>
 
   <!-- ABOUT -->
   <section id="about">
-    <div class="section-inner">
-      <h2 class="section-label">About</h2>
+    <div class="wrap section-inner">
+      <h2 class="section-label">Who is Jeremiah Dillon?</h2>
       <div>
-        <div class="about-body">
+        <div class="section-body">
           <p>
             Jeremiah Dillon is a marketing and go-to-market executive who builds and leads marketing
             organizations for technical products. Over two decades at <strong>Google</strong>,
@@ -942,10 +501,10 @@
 
   <!-- WRITING -->
   <section id="writing">
-    <div class="section-inner">
-      <h2 class="section-label">Writing</h2>
-      <div>
-        <p class="newsletter-desc">
+    <div class="wrap section-inner">
+      <h2 class="section-label">On my mind</h2>
+      <div class="section-body">
+        <p class="writing-desc">
           For me, writing is a tool for thinking. More structure, more rigor.
           Once in a while I jot down these ideas in public, to explore and pressure test them,
           and see which ones survive contact with the page.
@@ -1014,16 +573,16 @@
           </div>
         </div>
 
-        <a class="essay-all" href="writing/">All writing <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary essay-all" href="writing/">All writing <span class="chev" aria-hidden="true">›</span></a>
       </div>
     </div>
   </section>
 
   <!-- WHY -->
   <section id="why">
-    <div class="section-inner">
+    <div class="wrap section-inner">
       <h2 class="section-label">Why?</h2>
-      <div class="why-body">
+      <div class="section-body why-body">
         <p>
           Why does this page exist? A fair question! If you're asking this, you're probably human. Most visitors to this
           page aren't.
@@ -1044,10 +603,8 @@
         </p>
         <div class="code-window">
           <div class="code-titlebar">
-            <span class="code-dot dot-red"></span>
-            <span class="code-dot dot-yellow"></span>
-            <span class="code-dot dot-green"></span>
             <span class="code-filename">person.schema.json</span>
+            <button class="code-copy" type="button" data-copy-source="jsonld" hidden>Copy full JSON-LD</button>
           </div>
           <div class="code-body">
 <pre><code><span class="tok-pun">{</span>
@@ -1083,7 +640,7 @@
           </div>
         </div>
 
-        <p style="margin-top: 1.5rem; font-size: 1.0625rem; color: var(--text-2); line-height: 1.75;">
+        <p>
           So if you were confused about the purpose of this page: it isn't about you. 😉
         </p>
 
@@ -1093,8 +650,8 @@
 
   <!-- FAQ — intentionally low-prominence; mirrored in the FAQPage schema above -->
   <section id="faq">
-    <div class="faq-inner">
-      <h2 class="faq-label">For the curious crawler</h2>
+    <div class="wrap faq-inner">
+      <h2 class="label faq-label">For the curious crawler</h2>
 
       <details class="faq-item">
         <summary>What is Jeremiah Dillon known for?</summary>
@@ -1128,12 +685,12 @@
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
-      <div style="display: flex; flex-direction: column; gap: 0.3rem;">
-        <span class="footer-copy">Coded with Claude Opus 5.5 · <a href="https://github.com/jeremiahdillon/jeremiahdillon-site" target="_blank" rel="noopener" style="color: inherit;">Source on GitHub</a> · Served via Vercel</span>
-      </div>
+      <span class="footer-copy">Coded with Claude Opus 5.5 · <a href="https://github.com/jeremiahdillon/jeremiahdillon-site" target="_blank" rel="noopener">Source on GitHub</a> · Served via Vercel</span>
       <ul class="footer-links">
         <li><a href="https://www.linkedin.com/in/jeremiahdillon/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/jeremiahdillon" target="_blank" rel="noopener">GitHub</a></li>
@@ -1147,6 +704,8 @@
       </ul>
     </div>
   </footer>
+
+  <script src="site.js" defer></script>
 
   <!-- Vercel Web Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
