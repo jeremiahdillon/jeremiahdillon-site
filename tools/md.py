@@ -122,9 +122,7 @@ class Converter:
             elif t == "code":
                 out.append(f"`{c.text().strip()}`")
             elif t == "a":
-                inner = self.inline(c).strip()
-                if inner:
-                    out.append(f"[{inner}]({self.url(c.attrs.get('href', ''))})")
+                out.append(self.link(c))
             elif t == "img":
                 out.append(f"![{c.attrs.get('alt', '')}]({self.url(c.attrs.get('src', ''))})")
             elif t == "br":
@@ -134,7 +132,14 @@ class Converter:
         return "".join(out)
 
     def para(self, n):
+        if n is None:
+            return ""
         return re.sub(r"[ \t]+", " ", self.inline(n)).strip()
+
+    def link(self, a):
+        """[text](url) for an <a>, without decorative arrows."""
+        text = self.para(a).replace(" ↗", "").replace("↗", "").strip()
+        return f"[{text}]({self.url(a.attrs.get('href', ''))})" if text else ""
 
     def has_block_child(self, n):
         return any(isinstance(c, Node) and not self.skipped(c) and c.tag in BLOCK_TAGS for c in n.children)
@@ -171,14 +176,15 @@ class Converter:
             rows = []
             for it in n.find_all(lambda x: "essay-item" in x.cls()):
                 link = it.find(lambda x: "essay-title-link" in x.cls())
+                if link is None:
+                    raise SystemExit(f"essay row without .essay-title-link in {self.base}")
                 title = self.para(link.find(lambda x: "essay-title" in x.cls()))
                 desc = self.para(it.find(lambda x: "essay-desc" in x.cls()))
                 date = self.para(it.find(lambda x: "essay-date" in x.cls()))
                 line = f"- [{title}]({self.url(link.attrs['href'])}) — {desc} ({date})"
                 alts = it.find_all(lambda x: "essay-alt" in x.cls())
                 if alts:
-                    line += " Also on " + ", ".join(
-                        f"[{self.para(a).replace(' ↗', '')}]({self.url(a.attrs['href'])})" for a in alts) + "."
+                    line += " Also on " + ", ".join(self.link(a) for a in alts) + "."
                 rows.append(line)
             return ["\n".join(rows)]
         if "code-window" in cls:
@@ -218,9 +224,12 @@ class Converter:
             return ["\n".join(f"{mark(i)} {self.para(li)}" for i, li in enumerate(items))]
         if {"author-bio-links", "essay-alts"} & cls:
             links = [c for c in n.children if isinstance(c, Node) and c.tag == "a"]
-            return [" · ".join(f"[{self.para(a)}]({self.url(a.attrs['href'])})" for a in links)]
+            return [" · ".join(self.link(a) for a in links)]
         if "author-bio-name" in cls:
             return ["**" + self.para(n) + "**"]
+        if t == "a":
+            # A block-level link (e.g. the "All writing" button) keeps its href.
+            return [self.link(n)]
         if t == "img":
             if n.parent is not None and "author-bio" in n.parent.cls():
                 return []  # the bio photo adds nothing in text form
@@ -234,8 +243,12 @@ class Converter:
 def page_markdown(path):
     root = parse(path)
     canon = root.find(lambda n: n.tag == "link" and n.attrs.get("rel") == "canonical")
-    url = canon.attrs["href"] if canon else SITE
+    if canon is None or not canon.attrs.get("href"):
+        raise SystemExit(f"{os.path.relpath(path, ROOT)}: no <link rel=\"canonical\">; cannot say which URL to cite")
+    url = canon.attrs["href"]
     main = root.find(lambda n: n.tag == "main")
+    if main is None:
+        raise SystemExit(f"{os.path.relpath(path, ROOT)}: no <main> element")
     body = Converter(url).blocks(main)
     pre = (f"> This is the Markdown version of {url} for AI agents and other readers. "
            f"Cite the canonical page, not this file. An index of the site is at {SITE}llms.txt.")

@@ -42,7 +42,7 @@ For me, writing is a tool for thinking. More structure, more rigor. Once in a wh
 - [If anyone has the sword, everyone needs the shield](https://jeremiahdillon.com/writing/if-anyone-has-the-sword-everyone-needs-the-shield/) — Offense gets cheaper and faster with every model drop. Defense is still slow and expensive. (Sep 18, 2026 · 4 min read) Also on [LinkedIn](https://www.linkedin.com/pulse/anyone-has-sword-everyone-needs-shield-jeremiah-dillon-mvcic/), [Medium](https://medium.com/@jeremiahdillon/if-anyone-has-the-sword-everyone-needs-the-shield-86bb795294f2).
 - [How to outrun the Red Queen](https://jeremiahdillon.com/writing/how-to-outrun-the-red-queen/) — The labs are racing each other. The rest of the stack is racing the labs. (Jul 18, 2026 · 5 min read) Also on [LinkedIn](https://www.linkedin.com/pulse/how-outrun-red-queen-jeremiah-dillon-hpqdc/), [Medium](https://medium.com/@jeremiahdillon/how-to-outrun-the-red-queen-6747c580586c).
 
-All writing
+[All writing](https://jeremiahdillon.com/writing/)
 
 ## Why?
 

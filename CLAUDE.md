@@ -18,12 +18,12 @@ Read `README.md` first. It explains how the site is built and how to publish.
   colours). Keep it greyscale, with Inter and JetBrains Mono, and AA contrast in
   both themes. Keep it fully usable without JS.
 - **No cruft.** Don't leave unused selectors, dead code or leftover classes.
-- **Nav and footer markup is repeated in all 10 pages.** Change all of them the
+- **Nav and footer markup is repeated in every page.** Change all of them the
   same way.
 
 ## Verifying a visual change
 
-1. Serve the repo root with `python3 -m http.server`.
+1. Serve the repo root with `python3 -m http.server 8000 --bind 127.0.0.1`.
 2. Check light and dark themes. The footer's theme button forces either, or
    emulate `prefers-color-scheme`.
 3. Check these widths: 390, 768, 1024, 1280, 1440 and 1920px. There must be no

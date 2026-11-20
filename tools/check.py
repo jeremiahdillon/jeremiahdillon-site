@@ -6,9 +6,13 @@
 Exits non-zero if anything is wrong. It checks that:
   1. every JSON-LD block on every page parses as JSON;
   2. the homepage FAQ shown on the page matches the FAQPage JSON-LD;
-  3. every essay folder is listed everywhere it must be, in the same
-     newest-first order: /writing/ visible list, /writing/ Blog schema,
-     the homepage's three latest, and sitemap.xml;
+  3. every essay folder is listed everywhere it must be: /writing/ visible
+     list and Blog schema (same newest-first order), the homepage's three
+     latest, and sitemap.xml;
+  3b. each essay's identity fields (canonical, og:url, images, BlogPosting
+     @id/url/mainEntityOfPage, breadcrumb) point at its own folder, and its
+     <head> mentions no other essay's slug (catches copy-from-template slips);
+  3c. every page links its Markdown version with rel="alternate";
   4. every relative href/src on every page points at a file that exists;
   5. the generated Markdown files and llms.txt are up to date (tools/md.py);
   6. site.js and writing/article.js parse (if `node` is installed).
@@ -44,7 +48,7 @@ PAGES = ["index.html", "writing/index.html"] + sorted(
 SLUGS = [p.split("/")[1] for p in PAGES[2:]]
 
 # 1. JSON-LD parses -----------------------------------------------------------
-LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+LD = re.compile(r'<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>', re.S | re.I)
 ld_cache = {}
 for page in PAGES:
     blocks = []
@@ -58,7 +62,7 @@ for page in PAGES:
 # 2. FAQ text == FAQPage schema ----------------------------------------------
 home = read("index.html")
 faq_schema = next((b for b in ld_cache["index.html"] if b.get("@type") == "FAQPage"), None)
-visible = re.findall(r'<summary>(.*?)</summary>\s*<p class="faq-answer">(.*?)</p>', home, re.S)
+visible = re.findall(r'<summary\s*>(.*?)</summary\s*>\s*<p class="faq-answer"\s*>(.*?)</p\s*>', home, re.S)
 unesc = lambda s: re.sub(r"\s+", " ", s.replace("&#39;", "'").replace("&amp;", "&")).strip()
 if not faq_schema:
     fail("index.html: no FAQPage JSON-LD block")
@@ -75,7 +79,13 @@ if sorted(listed) != sorted(SLUGS):
     fail(f"writing/index.html list vs essay folders: missing {sorted(set(SLUGS) - set(listed))}, "
          f"extra {sorted(set(listed) - set(SLUGS))}")
 blog = next((g for b in ld_cache["writing/index.html"] for g in b.get("@graph", []) if g.get("@type") == "Blog"), None)
-schema_order = [re.search(r"/writing/([^/]+)/", p["@id"]).group(1) for p in (blog or {}).get("blogPost", [])]
+schema_order = []
+for i, post in enumerate((blog or {}).get("blogPost", [])):
+    m = re.search(r"/writing/([^/]+)/", str(post.get("@id", "")))
+    if not m:
+        fail(f"writing/index.html: Blog JSON-LD blogPost #{i + 1} has no @id like …/writing/<slug>/#article")
+        continue
+    schema_order.append(m.group(1))
 if schema_order != listed:
     fail("writing/index.html: Blog JSON-LD blogPost order/list differs from the visible essay list")
 home_latest = re.findall(r'class="essay-title-link"\s+href="writing/([^"/]+)/"', home)
@@ -85,6 +95,48 @@ sitemap = read("sitemap.xml")
 for slug in SLUGS:
     if f"https://jeremiahdillon.com/writing/{slug}/" not in sitemap:
         fail(f"sitemap.xml: missing /writing/{slug}/")
+
+# 3b. Each essay's identity fields point at its own folder ------------------
+def head_of(html):
+    return html.split("</head>", 1)[0]
+
+
+def meta_content(html, attr, name):
+    m = re.search(r'<meta\s+' + attr + r'="' + re.escape(name) + r'"\s+content="([^"]*)"', html)
+    return m.group(1) if m else None
+
+
+for page, slug in zip(PAGES[2:], SLUGS):
+    html = read(page)
+    head = head_of(html)
+    own = f"/writing/{slug}/"
+    fields = {}
+    m = re.search(r'<link rel="canonical" href="([^"]*)"', head)
+    fields["canonical"] = m.group(1) if m else None
+    fields["og:url"] = meta_content(head, "property", "og:url")
+    fields["og:image"] = meta_content(head, "property", "og:image")
+    fields["twitter:image"] = meta_content(head, "name", "twitter:image")
+    for b in ld_cache[page]:
+        if b.get("@type") == "BlogPosting":
+            for k in ("@id", "url", "mainEntityOfPage", "image"):
+                fields[f"BlogPosting {k}"] = b.get(k)
+        if b.get("@type") == "BreadcrumbList":
+            items = b.get("itemListElement", [])
+            fields["breadcrumb item 3"] = items[2].get("item") if len(items) > 2 else None
+    for k in ("canonical", "og:url", "BlogPosting @id"):
+        if not fields.get(k):
+            fail(f"{page}: missing {k}")
+    for k, v in fields.items():
+        if v and own not in str(v):
+            fail(f"{page}: {k} does not point at {own} ({v})")
+    for other in SLUGS:
+        if other != slug and f"/writing/{other}/" in head:
+            fail(f"{page}: <head> still mentions another essay's URL /writing/{other}/ (copied from a template?)")
+
+# 3c. Markdown alternate link ------------------------------------------------
+for page in PAGES:
+    if not re.search(r'<link rel="alternate" type="text/markdown" href="index\.md">', read(page)):
+        fail(f'{page}: missing <link rel="alternate" type="text/markdown" href="index.md">')
 
 # 4. Relative links resolve ---------------------------------------------------
 REF = re.compile(r'(?:href|src|poster)="([^"]+)"')
@@ -120,7 +172,7 @@ if shutil.which("node"):
     for js in ("site.js", "writing/article.js"):
         r = subprocess.run(["node", "--check", os.path.join(ROOT, js)], capture_output=True, text=True)
         if r.returncode:
-            fail(f"{js}: {r.stderr.strip().splitlines()[0] if r.stderr else 'syntax error'}")
+            fail(f"{js}: syntax error\n    " + "\n    ".join((r.stderr or "").strip().splitlines()[:6]))
 else:
     print("note: node not found; skipped the JS syntax check")
 

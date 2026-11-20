@@ -14,13 +14,16 @@ Source for [jeremiahdillon.com](https://jeremiahdillon.com): a homepage, a
 ## Quick start
 
 ```sh
-python3 -m http.server 8000      # preview at http://127.0.0.1:8000
+python3 -m http.server 8000 --bind 127.0.0.1   # preview at http://127.0.0.1:8000
 python3 tools/md.py              # regenerate Markdown + llms.txt after any page edit
 python3 tools/check.py           # run all checks before committing
 ```
 
 Pages use relative links and assume trailing-slash URLs (`/writing/<slug>/`),
 which is how Vercel serves folders. Preview from the repo root so `/` resolves.
+Some Python versions serve `.md` as a download locally. That's harmless, since
+the in-page Markdown view still works and Vercel serves `text/markdown` via
+`vercel.json`.
 
 ## Files
 
@@ -86,7 +89,7 @@ Breakpoints:
 | < 1200px | Homepage sections stack the label above the content |
 | < 1024px | Rail becomes a sticky top bar; footer stacks at the end of the page |
 | ≤ 700px | Nav bracket numbers and the name text hide so four links fit |
-| ≤ 640px tall (desktop) | Nav stops being sticky, so it can't overlap the footer |
+| ≤ 40em tall (desktop) | Nav stops being sticky, so it can't overlap the footer (in em, so it scales with the visitor's font size) |
 
 ## Behaviour (JavaScript)
 
@@ -131,66 +134,113 @@ Each page links its Markdown with `<link rel="alternate" type="text/markdown">`.
 2. **The FAQ text must match the FAQPage JSON-LD.** The visible homepage FAQ
    (`<details class="faq-item">`) mirrors the schema word for word, in the
    same order. Edit both together.
-3. **Essays are listed in four places, newest first:**
-   - the visible list in `writing/index.html`
-   - the `Blog` JSON-LD `blogPost` array in `writing/index.html`
+3. **Essays are listed in four places, and they must agree:**
+   - the visible list in `writing/index.html` (newest first)
+   - the `Blog` JSON-LD `blogPost` array in `writing/index.html` (newest
+     first, same order)
    - the homepage's three latest (`index.html`, `#writing`)
-   - `sitemap.xml`
-
-   They must agree.
-4. **Generated files are current:** `**/index.md` and `llms.txt`.
-5. **No cruft.** Every CSS selector should match something. Don't keep styles
+   - `sitemap.xml` (appended, oldest first)
+4. **Each essay's URLs point at its own folder.** That covers canonical,
+   `og:url`, images, the JSON-LD and the breadcrumb.
+5. **Generated files are current:** `**/index.md` and `llms.txt`.
+6. **No cruft.** Every CSS selector should match something. Don't keep styles
    or JS for components no page uses; add them when a page first needs them.
 
-`python3 tools/check.py` verifies 2–4, plus that all JSON-LD parses, that
-relative links resolve, and that the JS parses.
+`python3 tools/check.py` verifies 2–5. It also checks that all JSON-LD
+parses, every page links its Markdown version, relative links resolve, and the
+JS parses.
 
 ## Publishing a new essay
 
-Work in two passes, as the existing essays did.
+Work in two passes, as the existing essays did. The safest method is to copy
+the most recent essay and then **replace every occurrence of its slug**. Then
+delete whatever is specific to that essay. `tools/check.py` fails if any of
+the old essay's URLs survive in the new essay's `<head>`, or if a field points
+anywhere other than the new folder.
 
 **Pass 1: publish on the site**
 
-1. **Create the folder.** Make `writing/<slug>/` (lowercase, hyphenated). Copy
-   the most recent essay's `index.html` as the template.
-2. **Update the head.**
-   - `<title>`, `meta description`, `canonical`
-   - Open Graph and Twitter tags: title, description, image,
-     `article:published_time`, tags
-   - The `BlogPosting` JSON-LD: headline, description, `datePublished`, image,
-     `@id` = `…/writing/<slug>/#article`. No `sameAs` yet.
-   - The `BreadcrumbList` JSON-LD
-3. **Write the body.**
-   - Breadcrumb, `.article-eyebrow` ("Essay"), `.article-title` (h1),
-     `.article-dek`, `.article-meta` (date and read time)
-   - `.article-lead` with `header.jpg` (1600px wide) and its caption
-   - The body in `.article-body`: `<p>`, `<h2>` (they become the Contents),
-     `<figure>`, `<blockquote>`, `.code-window`
-   - The colophon line and the author bio. No `.distribution` block yet.
-   - Images need meaningful `alt` text; figures can use `.webp`
-4. **List it.**
-   - Add a row at the **top** of `writing/index.html`'s visible list, and an
-     entry at the **top** of its `Blog` JSON-LD `blogPost` array.
+1. **Create the folder.** Make `writing/<slug>/` (lowercase, hyphenated).
+   Copy the most recent essay's `index.html` into it.
+2. **Add the header image.** Name it `header.jpg`, about 1600px wide. On
+   macOS: `sips -Z 1600 header.jpg`. Note its pixel height.
+3. **Update the head.** Search for the old slug and fix every hit. The fields
+   are:
+   - `<title>`, `meta description`, `link rel="canonical"`
+   - Open Graph: `og:url`, `og:title`, `og:description`, `og:image`,
+     `article:published_time`, the `article:tag`s
+   - Twitter: `twitter:title`, `twitter:description`, `twitter:image`
+   - `BlogPosting` JSON-LD:
+     - `@id` (`…/writing/<slug>/#article`), `headline`, `alternativeHeadline`
+       (the dek), `description`, `image`
+     - `datePublished` and `dateModified` (both the publish date), `url`,
+       `mainEntityOfPage`, `keywords`
+     - Remove the template's `sameAs` (Pass 2 adds it back) and any
+       `video`/`VideoObject` unless the new essay has a video.
+   - `BreadcrumbList` JSON-LD: item 3's `name` and `item`
+4. **Write the body.**
+   - The breadcrumb's last item.
+   - `.article-eyebrow` ("Essay"), `.article-title` (h1), `.article-dek`.
+   - `.article-meta`: date, and read time (the existing essays work out to
+     roughly 250 words per minute of body text).
+   - `.article-lead`: `header.jpg` with its real `width`/`height` attributes,
+     meaningful `alt` text, and a caption.
+   - `.article-body`: `<p>`, `<h2>` (3 or more give the essay a Contents
+     rail), `<figure>` with `<img>` (alt text required; `.webp` is fine),
+     `<blockquote>`, `.code-window`. Delete the template's own figures, video
+     and code.
+   - End `.article-body` with the colophon line (`<p class="article-colophon">`).
+   - Keep the author bio. Leave the Pass 2 comment in place of a
+     `.distribution` block.
+5. **List it.**
+   - Add a row at the **top** of `writing/index.html`'s visible list (copy an
+     existing `.essay-item`), and an entry at the **top** of its `Blog`
+     JSON-LD `blogPost` array.
    - Add a row at the **top** of the homepage's `#writing` list, and remove the
-     oldest so it shows three.
-   - Add a `<url>` to `sitemap.xml`.
-5. **Regenerate and check:**
+     oldest row so it shows three.
+   - Append a `<url>` for the essay to `sitemap.xml`. Set the `<lastmod>` of
+     `/` and `/writing/` to the publish date.
+6. **Regenerate and check:**
    ```sh
    python3 tools/md.py
    python3 tools/check.py
    ```
-6. **Preview.** Check the essay in both themes, on a phone width and on a wide
-   screen.
-7. **Commit and push to `main`.**
+7. **Preview.** Check the essay, `/writing/` and the homepage, in both themes,
+   on a phone width and on a wide screen. Check the Contents rail, the
+   Older/Newer links and the Markdown view.
+8. **Commit and push to `main`.**
 
 **Pass 2: after cross-posting to LinkedIn and Medium**
 
-1. **In the essay:** add a `sameAs` array with both URLs to the `BlogPosting`
-   JSON-LD, and a `.distribution` block ("Also published on …") after the
-   colophon.
-2. **In both lists:** add `.essay-alts` links (LinkedIn ↗ · Medium ↗) to the
-   essay's row on the homepage and in `writing/index.html`.
-3. **Finish:** run `tools/md.py`, then `tools/check.py`, then commit and push.
+1. **In the essay's `BlogPosting` JSON-LD,** add a `sameAs` array after
+   `mainEntityOfPage`:
+   ```json
+   "sameAs": [
+     "https://www.linkedin.com/pulse/…",
+     "https://medium.com/@jeremiahdillon/…"
+   ],
+   ```
+2. **In the essay body,** replace the Pass 2 comment with the block below. It
+   goes after `.article-body` closes, just before `<aside class="author-bio">`:
+   ```html
+   <!-- DISTRIBUTION / CANONICAL NOTE -->
+   <div class="distribution">
+     <span>Also published on</span>
+     <a href="https://www.linkedin.com/pulse/…" target="_blank" rel="noopener">LinkedIn ↗</a>
+     <span class="dot">·</span>
+     <a href="https://medium.com/@jeremiahdillon/…" target="_blank" rel="noopener">Medium ↗</a>
+   </div>
+   ```
+3. **In both lists** (the homepage and `writing/index.html`), add this inside
+   the essay row's `.essay-meta-right`, after `.essay-date`:
+   ```html
+   <span class="essay-alts">
+     <a class="essay-alt" href="https://www.linkedin.com/pulse/…" target="_blank" rel="noopener">LinkedIn ↗</a>
+     <span class="sep">·</span>
+     <a class="essay-alt" href="https://medium.com/@jeremiahdillon/…" target="_blank" rel="noopener">Medium ↗</a>
+   </span>
+   ```
+4. **Finish:** run `tools/md.py`, then `tools/check.py`, then commit and push.
 
 ## Other common changes
 
@@ -198,8 +248,8 @@ Work in two passes, as the existing essays did.
   `tools/md.py` and `tools/check.py`. If you edit the FAQ, edit the FAQPage
   JSON-LD identically.
 - **Footer social links:** these are in the `.site-footer` block, which is
-  repeated in every page (there's no build step to share it). Change all 10
-  pages the same way. The homepage also carries a commented-out Substack link,
+  repeated in every page (there's no build step to share it). Change every page
+  the same way. The homepage also carries a commented-out Substack link,
   ready to enable.
 - **Styling:** shared things go in `site.css`, essay-only things in
   `writing/article.css`, and homepage-only layout in `index.html`'s `<style>`.

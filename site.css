@@ -109,7 +109,7 @@ strong { color: var(--text); font-weight: 600; }
 
 /* ---------- SITE HEADER / NAV ----------
    Narrow screens: a sticky top bar.
-   ≥1024px: a fixed left rail with bracketed, numbered links. */
+   ≥1024px: a sticky left rail with bracketed, numbered links. */
 .site-header {
   position: sticky;
   top: 0;
@@ -174,8 +174,8 @@ strong { color: var(--text); font-weight: 600; }
    so on very wide monitors the sidebar, content and (on essays)
    the Contents rail stay together instead of drifting apart.
    Columns: rail | content [| contents, added by article.js].
-   The rail holds the site nav (stuck to the top of the viewport)
-   and the site footer (stuck to the bottom). */
+   The rail holds the site nav (sticky at the top of the viewport)
+   and, at the end of the page, the site footer. */
 @media (min-width: 1024px) {
   body {
     display: grid;
@@ -252,7 +252,6 @@ strong { color: var(--text); font-weight: 600; }
 .btn-secondary { background: var(--bg-weaker); color: var(--text); }
 .btn-secondary:hover { border-color: var(--border-strong); }
 .btn .chev { color: var(--text-3); font-family: var(--font-mono); }
-.btn-primary .chev { color: inherit; opacity: 0.6; }
 
 /* ---------- ESSAY LIST (homepage + /writing/) ---------- */
 .essay-list { display: grid; }
@@ -436,8 +435,10 @@ strong { color: var(--text); font-weight: 600; }
   .ctl { width: 2rem; height: 2rem; }
 }
 /* Very short windows: let the nav scroll away rather than overlap
-   the footer when both are on screen at the bottom of the page. */
-@media (min-width: 1024px) and (max-height: 640px) {
+   the footer when both are on screen at the bottom of the page.
+   In em (not px) so it also holds when visitors enlarge their
+   default font size, which grows the nav and footer too. */
+@media (min-width: 1024px) and (max-height: 40em) {
   .site-header { position: static; }
 }
 
@@ -484,6 +485,9 @@ strong { color: var(--text); font-weight: 600; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.md-src .md-mk { color: var(--text-4); }
+.md-src .md-mk { color: var(--text-4); }   /* decorative markers only */
+.md-src .md-url { color: var(--text-3); }  /* link targets are readable text */
 .md-src strong { color: var(--text); font-weight: 700; }
 .md-src a { color: var(--text); text-underline-offset: 3px; }
+/* Containers focused by script (so screen readers follow the view swap) don't need a ring. */
+main:focus, .md-view:focus { outline: none; }

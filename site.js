@@ -113,11 +113,11 @@
       if (/^```/.test(line)) { inFence = !inFence; return '<span class="md-mk">' + h + '</span>'; }
       if (inFence) return h;
       h = h.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,
-        '<span class="md-mk">!&#91;</span>$1<span class="md-mk">&#93;($2)</span>');  // entities: not re-matched as a link
+        '<span class="md-mk">!&#91;</span>$1<span class="md-mk">&#93;(</span><span class="md-url">$2</span><span class="md-mk">)</span>');  // entities: not re-matched as a link
       h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,
-        '<span class="md-mk">[</span><a href="$2">$1</a><span class="md-mk">]($2)</span>');
+        '<span class="md-mk">[</span><a href="$2">$1</a><span class="md-mk">](</span><span class="md-url">$2</span><span class="md-mk">)</span>');
       h = h.replace(/\*\*(.+?)\*\*/g, '<span class="md-mk">**</span><strong>$1</strong><span class="md-mk">**</span>');
-      h = h.replace(/^(#{1,6} )(.*)$/, '<span class="md-mk">$1</span><strong class="md-h">$2</strong>');
+      h = h.replace(/^(#{1,6} )(.*)$/, '<span class="md-mk">$1</span><strong>$2</strong>');
       h = h.replace(/^(&gt;\s?|- |\d+\. )/, '<span class="md-mk">$1</span>');
       return h;
     }).join('\n');
@@ -142,6 +142,8 @@
         var main = document.querySelector('main');
         mdView = document.createElement('div');
         mdView.className = 'md-view';
+        mdView.tabIndex = -1;  // focus target, so the swap is announced
+        mdView.setAttribute('aria-label', 'Markdown version of this page');
         var path = new URL(href, location.href).pathname.replace(/^\//, '');
         mdView.innerHTML =
           '<div class="md-bar"><span class="md-path"></span>' +
@@ -162,12 +164,18 @@
       });
   }
 
+  function toTop() { window.scrollTo({ top: 0, behavior: 'instant' }); }
+
   function hideMarkdown() {
     if (mdView) mdView.remove();
     mdView = null;
     root.classList.remove('md-on');
     setMdButton(false);
     try { sessionStorage.removeItem('md-view'); } catch (e) {}
+    toTop();
+    var main = document.querySelector('main');
+    main.tabIndex = -1;
+    main.focus({ preventScroll: true });
   }
 
   function initMarkdown() {
@@ -177,8 +185,10 @@
     a.addEventListener('click', function (e) {
       e.preventDefault();
       if (mdView) { hideMarkdown(); return; }
-      showMarkdown(a.href).then(function () { window.scrollTo(0, 0); },
-                                function () { location.href = a.href; });
+      showMarkdown(a.href).then(function () {
+        toTop();
+        mdView.focus({ preventScroll: true });
+      }, function () { location.href = a.href; });
     });
     // Stay in Markdown view while moving between pages in this tab.
     var on = false;

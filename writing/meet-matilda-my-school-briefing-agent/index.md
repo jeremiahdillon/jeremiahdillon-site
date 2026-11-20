@@ -99,7 +99,7 @@ BUILD TIME  : ~2 months of small tweaks and tunes, ~1
 
 Drafted with Claude Opus 4.8 · Hand crafted in Google Docs · Header image generated in Google Imagen 3
 
-Also published on [LinkedIn ↗](https://www.linkedin.com/pulse/meet-matilda-my-school-briefing-agent-jeremiah-dillon-i9kpc/) · [Medium ↗](https://medium.com/@jeremiahdillon/meet-matilda-my-school-briefing-agent-ec1f6a5255ee)
+Also published on [LinkedIn](https://www.linkedin.com/pulse/meet-matilda-my-school-briefing-agent-jeremiah-dillon-i9kpc/) · [Medium](https://medium.com/@jeremiahdillon/meet-matilda-my-school-briefing-agent-ec1f6a5255ee)
 
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 

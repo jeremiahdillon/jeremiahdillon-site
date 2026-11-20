@@ -73,7 +73,7 @@ In my professional capacity I've managed through dozens of these pricing changes
 
 Researched in Perplexity · Drafted with Claude Opus 4.6 · Hand crafted in Google Docs · Header image generated in Google Imagen 3
 
-Also published on [LinkedIn ↗](https://www.linkedin.com/pulse/end-ai-free-lunch-jeremiah-dillon-sha3c/) · [Medium ↗](https://medium.com/@jeremiahdillon/the-end-of-the-ai-free-lunch-56e48bebc49a)
+Also published on [LinkedIn](https://www.linkedin.com/pulse/end-ai-free-lunch-jeremiah-dillon-sha3c/) · [Medium](https://medium.com/@jeremiahdillon/the-end-of-the-ai-free-lunch-56e48bebc49a)
 
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 

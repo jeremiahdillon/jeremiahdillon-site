@@ -58,7 +58,7 @@ The most important thing to learn in 2026 might be how to build an agent. The se
 
 Researched with Gemini and Perplexity · Drafted with Claude Opus 4.8 · Hand crafted in Google Docs · Header image generated in Google Imagen 3
 
-Also published on [LinkedIn ↗](https://www.linkedin.com/pulse/shade-agent-should-have-been-python-script-jeremiah-dillon-jqdzc/) · [Medium ↗](https://medium.com/@jeremiahdillon/no-shade-but-that-agent-should-have-been-a-python-script-0a98069a4497)
+Also published on [LinkedIn](https://www.linkedin.com/pulse/shade-agent-should-have-been-python-script-jeremiah-dillon-jqdzc/) · [Medium](https://medium.com/@jeremiahdillon/no-shade-but-that-agent-should-have-been-a-python-script-0a98069a4497)
 
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 

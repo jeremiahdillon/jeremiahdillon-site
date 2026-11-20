@@ -59,7 +59,7 @@ This is how you outrun the Red Queen. You accept that you can't. The race is a t
 
 Researched with Gemini and Perplexity · Drafted with Claude Opus 4.8 · Hand crafted in Google Docs · Header image generated in Google Imagen 3
 
-Also published on [LinkedIn ↗](https://www.linkedin.com/pulse/how-outrun-red-queen-jeremiah-dillon-hpqdc/) · [Medium ↗](https://medium.com/@jeremiahdillon/how-to-outrun-the-red-queen-6747c580586c)
+Also published on [LinkedIn](https://www.linkedin.com/pulse/how-outrun-red-queen-jeremiah-dillon-hpqdc/) · [Medium](https://medium.com/@jeremiahdillon/how-to-outrun-the-red-queen-6747c580586c)
 
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 

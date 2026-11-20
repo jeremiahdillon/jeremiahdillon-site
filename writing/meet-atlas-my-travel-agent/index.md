@@ -77,7 +77,7 @@ BUILD TIME  : ~1 hour
 
 Drafted with Claude Opus 4.7 · Hand crafted in Google Docs · Header image generated in Google Imagen 3
 
-Also published on [LinkedIn ↗](https://www.linkedin.com/pulse/meet-atlas-my-travel-agent-jeremiah-dillon-sjqvc/) · [Medium ↗](https://medium.com/@jeremiahdillon/meet-atlas-my-travel-agent-agent-e355d54e1eb7)
+Also published on [LinkedIn](https://www.linkedin.com/pulse/meet-atlas-my-travel-agent-jeremiah-dillon-sjqvc/) · [Medium](https://medium.com/@jeremiahdillon/meet-atlas-my-travel-agent-agent-e355d54e1eb7)
 
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 

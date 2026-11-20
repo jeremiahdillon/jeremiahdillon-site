@@ -70,7 +70,7 @@ The optimistic story about AI is that the models are getting extraordinary: at s
 
 Researched with Perplexity · Drafted with Claude Opus 4.8 · Hand crafted in Google Docs · Header image generated in Google Imagen 3
 
-Also published on [LinkedIn ↗](https://www.linkedin.com/pulse/soul-suggests-weights-decide-jeremiah-dillon-nlzoc/) · [Medium ↗](https://medium.com/@jeremiahdillon/the-soul-suggests-the-weights-decide-28dfb62f0040)
+Also published on [LinkedIn](https://www.linkedin.com/pulse/soul-suggests-weights-decide-jeremiah-dillon-nlzoc/) · [Medium](https://medium.com/@jeremiahdillon/the-soul-suggests-the-weights-decide-28dfb62f0040)
 
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 

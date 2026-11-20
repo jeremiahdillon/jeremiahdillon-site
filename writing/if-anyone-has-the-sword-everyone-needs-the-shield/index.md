@@ -43,7 +43,7 @@ This gloom isn't destiny. This is a solvable problem, and the capability advance
 
 Drafted with Fable 5.1 · Shaped by my [long-form-essay-voice skill](https://github.com/jeremiahdillon/skills/blob/main/writing/long-form-essay-voice/SKILL.md) · Header image generated in Google Imagen 3
 
-Also published on [LinkedIn ↗](https://www.linkedin.com/pulse/anyone-has-sword-everyone-needs-shield-jeremiah-dillon-mvcic/) · [Medium ↗](https://medium.com/@jeremiahdillon/if-anyone-has-the-sword-everyone-needs-the-shield-86bb795294f2)
+Also published on [LinkedIn](https://www.linkedin.com/pulse/anyone-has-sword-everyone-needs-shield-jeremiah-dillon-mvcic/) · [Medium](https://medium.com/@jeremiahdillon/if-anyone-has-the-sword-everyone-needs-the-shield-86bb795294f2)
 
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 
