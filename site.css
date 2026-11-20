@@ -467,8 +467,9 @@ strong { color: var(--text); font-weight: 600; }
   font-size: 0.75rem;
   color: var(--text-3);
 }
-.md-path { color: var(--text); }
-.md-copy {
+.md-path { color: var(--text); overflow-wrap: anywhere; }
+.md-actions { display: flex; gap: 1.25rem; flex-shrink: 0; }
+.md-actions button {
   font: inherit;
   color: var(--text-3);
   background: none;
@@ -476,7 +477,7 @@ strong { color: var(--text); font-weight: 600; }
   cursor: pointer;
   transition: color 0.15s;
 }
-.md-copy:hover { color: var(--text); }
+.md-actions button:hover { color: var(--text); }
 .md-src {
   font: inherit;
   font-size: 0.8125rem;

@@ -102,8 +102,10 @@ navigates fully.
   - **Theme button** (above).
   - **Markdown view.** The footer's bot icon links to the page's `index.md`.
     With JS on, it fetches that file and shows it in place of the page, with
-    dimmed Markdown markers, live links and "Copy Markdown". The view stays on
-    across pages in that tab (`sessionStorage`) until the smiley turns it off.
+    dimmed Markdown markers, live links, "View page" and "Copy Markdown". The
+    smiley icon or "View page" switches back. It's deliberately not
+    remembered: a reload or another page shows the normal page. The theme
+    choice, by contrast, is remembered.
 - **`writing/article.js` (essays):**
   - **Lightbox:** click, Enter or Space on a figure opens it; Esc closes it and
     returns focus.

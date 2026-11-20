@@ -5,7 +5,8 @@
       remembers the choice in localStorage.
    3. Markdown button (footer): shows the page's generated
       index.md (tools/md.py) in place of the page, for "bot view".
-      Without JS it is a plain link to that file.
+      Deliberately not remembered: a reload or another page always
+      shows the normal page. Without JS it is a plain link to the file.
 
    Copy buttons are rendered hidden in the HTML and revealed here,
    so they never appear without JS.
@@ -146,8 +147,9 @@
         mdView.setAttribute('aria-label', 'Markdown version of this page');
         var path = new URL(href, location.href).pathname.replace(/^\//, '');
         mdView.innerHTML =
-          '<div class="md-bar"><span class="md-path"></span>' +
-          '<button type="button" class="md-copy">Copy Markdown</button></div>' +
+          '<div class="md-bar"><span class="md-path"></span><span class="md-actions">' +
+          '<button type="button" class="md-back">View page</button>' +
+          '<button type="button" class="md-copy">Copy Markdown</button></span></div>' +
           '<pre class="md-src"></pre>';
         mdView.querySelector('.md-path').textContent = path;
         mdView.querySelector('.md-src').innerHTML = highlight(md);
@@ -157,10 +159,11 @@
                         function () { copyBtn.textContent = 'Copy failed'; })
             .then(function () { setTimeout(function () { copyBtn.textContent = 'Copy Markdown'; }, 1800); });
         });
+        // The footer toggle is far below once we jump to the top, so offer the way back here too.
+        mdView.querySelector('.md-back').addEventListener('click', hideMarkdown);
         main.insertBefore(mdView, main.firstChild);
         root.classList.add('md-on');
         setMdButton(true);
-        try { sessionStorage.setItem('md-view', '1'); } catch (e) {}
       });
   }
 
@@ -171,7 +174,6 @@
     mdView = null;
     root.classList.remove('md-on');
     setMdButton(false);
-    try { sessionStorage.removeItem('md-view'); } catch (e) {}
     toTop();
     var main = document.querySelector('main');
     main.tabIndex = -1;
@@ -190,10 +192,6 @@
         mdView.focus({ preventScroll: true });
       }, function () { location.href = a.href; });
     });
-    // Stay in Markdown view while moving between pages in this tab.
-    var on = false;
-    try { on = sessionStorage.getItem('md-view') === '1'; } catch (e) {}
-    if (on) showMarkdown(a.href).catch(function () {});
   }
 
   function init() {
