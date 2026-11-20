@@ -132,7 +132,9 @@ Each page links its Markdown with `<link rel="alternate" type="text/markdown">`.
 
 ## Invariants (don't break these)
 
-1. **The JSON-LD is deliberate content.** Change it only on purpose.
+1. **The JSON-LD is deliberate content.** Change it only on purpose. It must
+   never include an `email` property, and no page may publish an email address
+   or `mailto:` link. That's a deliberate privacy choice.
 2. **The FAQ text must match the FAQPage JSON-LD.** The visible homepage FAQ
    (`<details class="faq-item">`) mirrors the schema word for word, in the
    same order. Edit both together.
@@ -148,9 +150,9 @@ Each page links its Markdown with `<link rel="alternate" type="text/markdown">`.
 6. **No cruft.** Every CSS selector should match something. Don't keep styles
    or JS for components no page uses; add them when a page first needs them.
 
-`python3 tools/check.py` verifies 2–5. It also checks that all JSON-LD
-parses, every page links its Markdown version, relative links resolve, and the
-JS parses.
+`python3 tools/check.py` verifies 1's no-email rule and 2–5. It also checks
+that all JSON-LD parses, every page links its Markdown version, relative links
+resolve, and the JS parses.
 
 ## Publishing a new essay
 

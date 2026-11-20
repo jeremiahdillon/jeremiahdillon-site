@@ -13,6 +13,9 @@ Exits non-zero if anything is wrong. It checks that:
      @id/url/mainEntityOfPage, breadcrumb) point at its own folder, and its
      <head> mentions no other essay's slug (catches copy-from-template slips);
   3c. every page links its Markdown version with rel="alternate";
+  3d. no email address is published: no JSON-LD "email" key at any depth, and
+     no mailto: link or email-like string in the pages, the generated
+     Markdown, llms.txt or sitemap.xml;
   4. every relative href/src on every page points at a file that exists;
   5. the generated Markdown files and llms.txt are up to date (tools/md.py);
   6. site.js and writing/article.js parse (if `node` is installed).
@@ -137,6 +140,28 @@ for page, slug in zip(PAGES[2:], SLUGS):
 for page in PAGES:
     if not re.search(r'<link rel="alternate" type="text/markdown" href="index\.md">', read(page)):
         fail(f'{page}: missing <link rel="alternate" type="text/markdown" href="index.md">')
+
+# 3d. No email address is published ----------------------------------------
+# Deliberate: the site must never publish an email address (one was removed
+# from the homepage JSON-LD and scrubbed from history). Text files only.
+def has_email_key(node):
+    if isinstance(node, dict):
+        return any(k == "email" or has_email_key(v) for k, v in node.items())
+    if isinstance(node, list):
+        return any(has_email_key(v) for v in node)
+    return False
+
+
+for page in PAGES:
+    if any(has_email_key(b) for b in ld_cache[page]):
+        fail(f"{page}: JSON-LD has an \"email\" property; the site must not publish an email address")
+EMAILISH = re.compile(r"mailto:|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+published = PAGES + [p[:-len("index.html")] + "index.md" for p in PAGES] + ["llms.txt", "sitemap.xml"]
+for rel in published:
+    if os.path.exists(os.path.join(ROOT, rel)):
+        m = EMAILISH.search(read(rel))
+        if m:
+            fail(f"{rel}: contains an email address or mailto: link ({m.group(0)[:3]}…); the site must not publish one")
 
 # 4. Relative links resolve ---------------------------------------------------
 REF = re.compile(r'(?:href|src|poster)="([^"]+)"')
