@@ -39,7 +39,7 @@ the in-page Markdown view still works and Vercel serves `text/markdown` via
 | `**/index.md`, `llms.txt` | **Generated** by `tools/md.py`. Never edit by hand. |
 | `tools/md.py` | Generates the Markdown versions and `llms.txt` from the HTML. |
 | `tools/check.py` | Pre-push checks (see below). |
-| `vercel.json` | Only sets `Content-Type` for `.md` and `llms.txt`. |
+| `vercel.json` | Only sets headers: `Content-Type` for `.md` and `llms.txt`, and `X-Robots-Tag: noindex` on `.md` so search engines list the HTML pages, not their Markdown copies. AI agents can still fetch them. |
 | `.vercelignore` | Keeps `tools/`, `README.md` and `CLAUDE.md` off the live site. |
 | `sitemap.xml`, `robots.txt` | Hand-maintained. Add each new essay to the sitemap. |
 | `71744adfbebfc5b9ca42c7888cfa00fb.txt` | Site-ownership key file. Leave it alone. |
