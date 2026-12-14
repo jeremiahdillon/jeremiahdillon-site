@@ -11,6 +11,7 @@ Every page on this site has a Markdown version: add `index.md` to its URL (for e
 
 ## Essays
 
+- [The future is forked](https://jeremiahdillon.com/writing/the-future-is-forked/index.md): AI's future isn't destiny. It's a set of forks in work, health and code. Code is forking now, and what gets merged depends on the discipline we bring to it.
 - [The latent liability of unreviewed work](https://jeremiahdillon.com/writing/latent-liability-of-unreviewed-work/index.md): Frontier AI output still ships with errors. Code has tests and review to catch them; knowledge work mostly has none. A cross-model review loop closes the gap.
 - [If anyone has the sword, everyone needs the shield](https://jeremiahdillon.com/writing/if-anyone-has-the-sword-everyone-needs-the-shield/index.md): AI made breaking software as cheap as building it, while defense stays slow and expensive. When anyone can hold the sword, everyone needs the shield.
 - [How to outrun the Red Queen](https://jeremiahdillon.com/writing/how-to-outrun-the-red-queen/index.md): If the frontier can be distilled at a third of the cost, capability was never the moat — the lag was. Where AI value accrues in the stack, and why the labs must move up it.

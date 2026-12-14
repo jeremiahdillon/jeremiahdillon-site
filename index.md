@@ -38,9 +38,9 @@ He holds a **Bachelor of Science in Industrial Engineering & Operations Research
 
 For me, writing is a tool for thinking. More structure, more rigor. Once in a while I jot down these ideas in public, to explore and pressure test them, and see which ones survive contact with the page. My focus is broadly the intersection of technology, markets, and society. Periodically published on LinkedIn; indexed here as new ideas appear.
 
+- [The future is forked](https://jeremiahdillon.com/writing/the-future-is-forked/) — The AI outcome isn't decided yet. There will be no better time to shape it. (Dec 12, 2026 · 7 min read)
 - [The latent liability of unreviewed work](https://jeremiahdillon.com/writing/latent-liability-of-unreviewed-work/) — AI-generated code is full of errors. The fact that we know this is encouraging. Knowledge work is surely much worse. (Oct 6, 2026 · 8 min read)
 - [If anyone has the sword, everyone needs the shield](https://jeremiahdillon.com/writing/if-anyone-has-the-sword-everyone-needs-the-shield/) — Offense gets cheaper and faster with every model drop. Defense is still slow and expensive. (Sep 18, 2026 · 4 min read) Also on [LinkedIn](https://www.linkedin.com/pulse/anyone-has-sword-everyone-needs-shield-jeremiah-dillon-mvcic/), [Medium](https://medium.com/@jeremiahdillon/if-anyone-has-the-sword-everyone-needs-the-shield-86bb795294f2).
-- [How to outrun the Red Queen](https://jeremiahdillon.com/writing/how-to-outrun-the-red-queen/) — The labs are racing each other. The rest of the stack is racing the labs. (Jul 18, 2026 · 5 min read) Also on [LinkedIn](https://www.linkedin.com/pulse/how-outrun-red-queen-jeremiah-dillon-hpqdc/), [Medium](https://medium.com/@jeremiahdillon/how-to-outrun-the-red-queen-6747c580586c).
 
 [All writing](https://jeremiahdillon.com/writing/)
 
