@@ -73,8 +73,10 @@ Personally, I'm a bit nonplussed about all of the Pangram-fueled AI shaming. You
 
 Drafted with Claude Opus 5.5 · Reviewed by DeepSeek v4.1 Flash · Shaped by my [long-form-essay-voice skill](https://github.com/jeremiahdillon/skills/blob/main/writing/long-form-essay-voice/SKILL.md) · Header image generated in Google Imagen 3
 
+Also published on [LinkedIn](https://www.linkedin.com/pulse/latent-liability-unreviewed-work-jeremiah-dillon-v5sqc/)
+
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 
-Jeremiah Dillon is a marketing executive focused on software, infrastructure, and AI. For two decades he has taken breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft and Salesforce, and Confluent. He writes about the intersection of technology, markets, and society as well as his own experience building and experimenting with the latest tech.
+Jeremiah Dillon is Chief Marketing Officer at Sonar, the code quality and code security company. For two decades he has taken breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft, Salesforce, and Confluent. He writes about the intersection of technology, markets, and society as well as his own experience building and experimenting with the latest tech.
 
 [jeremiahdillon.com](https://jeremiahdillon.com/) · [LinkedIn](https://www.linkedin.com/in/jeremiahdillon/) · [Medium](https://medium.com/@jeremiahdillon) · [X](https://x.com/jeremiahdillon)

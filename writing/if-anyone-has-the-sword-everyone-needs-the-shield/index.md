@@ -47,6 +47,6 @@ Also published on [LinkedIn](https://www.linkedin.com/pulse/anyone-has-sword-eve
 
 **[Jeremiah Dillon](https://jeremiahdillon.com/)**
 
-Jeremiah Dillon is a marketing executive focused on software, infrastructure, and AI. For two decades he has taken breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft and Salesforce, and Confluent. He writes about the intersection of technology, markets, and society as well as his own experience building and experimenting with the latest tech.
+Jeremiah Dillon is Chief Marketing Officer at Sonar, the code quality and code security company. For two decades he has taken breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft, Salesforce, and Confluent. He writes about the intersection of technology, markets, and society as well as his own experience building and experimenting with the latest tech.
 
 [jeremiahdillon.com](https://jeremiahdillon.com/) · [LinkedIn](https://www.linkedin.com/in/jeremiahdillon/) · [Medium](https://medium.com/@jeremiahdillon) · [X](https://x.com/jeremiahdillon)

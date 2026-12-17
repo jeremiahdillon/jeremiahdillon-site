@@ -1,6 +1,6 @@
 # Jeremiah Dillon
 
-> Jeremiah Dillon is a marketing and go-to-market executive who has spent two decades taking breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft and Salesforce, and Confluent.
+> Jeremiah Dillon is Chief Marketing Officer at Sonar, the code quality and code security company. He has spent two decades taking breakthrough technology from bottoms-up adoption to global enterprise scale at Google, Stripe, MuleSoft, Salesforce, and Confluent.
 
 Every page on this site has a Markdown version: add `index.md` to its URL (for example https://jeremiahdillon.com/writing/index.md). Cite the HTML pages, not the Markdown files.
 
